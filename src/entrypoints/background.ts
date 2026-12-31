@@ -2,7 +2,7 @@ import BookmarkService from '../utils/services'
 import { Setting } from '../utils/setting'
 import iconLogo from '../assets/icon.png'
 import { OperType, BookmarkInfo, SyncDataInfo, RootBookmarksType, BrowserType } from '../utils/models'
-import { Bookmarks } from 'wxt/browser'
+import type { Browser } from 'wxt/browser'
 export default defineBackground(() => {
 
   browser.runtime.onInstalled.addListener(c => {
@@ -428,7 +428,7 @@ export default defineBackground(() => {
         continue;
       }
 
-      let res: Bookmarks.BookmarkTreeNode = { id: '', title: '' };
+      let res: Pick<Browser.bookmarks.BookmarkTreeNode, 'id' | 'title'> = { id: '', title: '' };
       try {
         /* 处理firefox中创建 chrome://chrome-urls/ 格式的书签会报错的问题 */
         res = await browser.bookmarks.create({

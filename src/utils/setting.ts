@@ -1,4 +1,4 @@
-import { Options } from 'webext-options-sync';
+import type { Options } from 'webext-options-sync';
 import optionsStorage from './optionsStorage'
 export class SettingBase implements Options {
     constructor() { }

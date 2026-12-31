@@ -9,7 +9,7 @@ import { Input } from '../../components/ui/input'
 import { Label } from '../../components/ui/label'
 import { Switch } from '../../components/ui/switch'
 import { Separator } from '../../components/ui/separator'
-import { useTheme, applyTheme, ThemeValue } from '../../utils/theme'
+import { useTheme, applyTheme, type ThemeValue } from '../../utils/theme'
 import { ButtonGroup } from '../../components/ui/button-group'
 import optionsStorage from '../../utils/optionsStorage'
 import '../../assets/globals.css'
@@ -88,7 +88,7 @@ const OptionsPage: React.FC = () => {
 
         {/* GitHub section */}
         <div className="space-y-4">
-          <div className="space-y-1.5">
+          <div className="[&>*+*]:mt-1.5">
             <Label htmlFor="githubToken">{browser.i18n.getMessage('githubToken')}</Label>
             <div className="flex gap-2">
               <Input
@@ -113,7 +113,7 @@ const OptionsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="[&>*+*]:mt-1.5">
             <Label htmlFor="gistID">{browser.i18n.getMessage('gistID')}</Label>
             <Input
               id="gistID"
@@ -123,7 +123,7 @@ const OptionsPage: React.FC = () => {
             />
           </div>
 
-          <div className="space-y-1.5">
+          <div className="[&>*+*]:mt-1.5">
             <Label htmlFor="gistFileName">{browser.i18n.getMessage('gistFileName')}</Label>
             <Input
               id="gistFileName"
@@ -139,7 +139,7 @@ const OptionsPage: React.FC = () => {
         {/* Notifications + Auto Sync */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
+            <div className="[&>*+*]:mt-0.5">
               <Label>{browser.i18n.getMessage('enableNotifications')}</Label>
               <p className="text-xs text-muted-foreground">Show a notification after each sync</p>
             </div>
@@ -150,7 +150,7 @@ const OptionsPage: React.FC = () => {
           </div>
 
           <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
+            <div className="[&>*+*]:mt-0.5">
               <Label className={!isGistConfigured ? 'text-muted-foreground' : ''}>Auto Sync</Label>
               <p className="text-xs text-muted-foreground">
                 {isGistConfigured

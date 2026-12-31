@@ -10,7 +10,7 @@ class BookmarkService {
             if (filenames.indexOf(setting.gistFileName) !== -1) {
                 let gistFile = resp.files[setting.gistFileName]
                 if (gistFile.truncated) {
-                    const content = await http.get(gistFile.raw_url, {prefixUrl: ''}).text();
+                    const content = await http.get(gistFile.raw_url, {prefix: ''}).text();
                     return { content, updatedAt };
                 } else {
                     return { content: gistFile.content, updatedAt };
