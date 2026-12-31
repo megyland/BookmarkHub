@@ -11,12 +11,12 @@ import { Setting } from './setting'
 
 
 export const http = ky.create({
-  prefixUrl: 'https://api.github.com',
+  prefix: 'https://api.github.com',
   timeout:60000,
   retry:1,
   hooks: {
     beforeRequest: [
-      async request => {
+      async ({ request }) => {
         let setting = await Setting.build();
         request.headers.set('Authorization', `Bearer ${setting.githubToken}`);
         request.headers.set('Content-Type', `application/json;charset=utf-8`);

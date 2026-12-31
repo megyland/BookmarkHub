@@ -27,7 +27,7 @@ import { Label } from '../../components/ui/label'
 import { Switch } from '../../components/ui/switch'
 import { ButtonGroup } from '../../components/ui/button-group'
 import { Slider } from '../../components/ui/slider'
-import { useTheme, applyTheme, ThemeValue } from '../../utils/theme'
+import { useTheme, applyTheme, type ThemeValue } from '../../utils/theme'
 import optionsStorage from '../../utils/optionsStorage'
 import '../../assets/globals.css'
 import './popup.css'
@@ -67,7 +67,7 @@ interface AnimatedIconHandle {
 
 interface MenuButtonProps {
   label: string
-  icon: React.ReactElement
+  icon: React.ReactElement<React.RefAttributes<AnimatedIconHandle>>
   action: Action
   destructive?: boolean
   loading: Action
@@ -236,7 +236,7 @@ const Popup: React.FC = () => {
 
         <div className="flex flex-col gap-3 px-4 py-3">
           {/* GitHub Token */}
-          <div className="space-y-1">
+          <div className="[&>*+*]:mt-1">
             <Label htmlFor="githubToken" className="text-xs">{browser.i18n.getMessage('githubToken')}</Label>
             <div className="flex gap-1.5">
               <Input
@@ -262,7 +262,7 @@ const Popup: React.FC = () => {
           </div>
 
           {/* Gist ID */}
-          <div className="space-y-1">
+          <div className="[&>*+*]:mt-1">
             <Label htmlFor="gistID" className="text-xs">{browser.i18n.getMessage('gistID')}</Label>
             <Input
               id="gistID"
@@ -274,7 +274,7 @@ const Popup: React.FC = () => {
           </div>
 
           {/* Gist File Name */}
-          <div className="space-y-1">
+          <div className="[&>*+*]:mt-1">
             <Label htmlFor="gistFileName" className="text-xs">{browser.i18n.getMessage('gistFileName')}</Label>
             <Input
               id="gistFileName"
@@ -300,7 +300,7 @@ const Popup: React.FC = () => {
 
           {/* Auto Sync */}
           <div className="flex items-center justify-between">
-            <div className="space-y-0.5">
+            <div className="[&>*+*]:mt-0.5">
               <Label className={`text-xs${!isGistConfigured ? ' text-muted-foreground' : ''}`}>Auto Sync</Label>
               {!isGistConfigured && (
                 <p className="text-xs text-muted-foreground">Set token &amp; Gist ID first</p>
